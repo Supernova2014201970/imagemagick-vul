@@ -1,0 +1,12 @@
+# 交付目录里的文本文件一律用 LF，PoC 一律按二进制处理。
+#
+# 原因：payload/patches 下的补丁按 LF 生成。src/imagemagick-readonly 的文本文件
+# 若在 Windows 上被 core.autocrlf 检出成 CRLF，补丁的上下文行就对不上，`git apply`
+# 会失败（实测 61 个补丁全部无法套用）。文本型 PoC（如 HDR）同理：CRLF 会让
+# 解析路径变化，42530977 就因此从“必崩”变成“干净”。
+#
+# 所以：src 与 payload 的文本类型统一 eol=lf；payload/pocs 强制 -text，
+# 任何字节（含 0x0D）都原样保留。
+src/imagemagick-readonly/** text=auto eol=lf
+payload/** text=auto eol=lf
+payload/pocs/** -text

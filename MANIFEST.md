@@ -1,12 +1,12 @@
 # 交付件清单
 
-核对日期：2026-11-25。此清单依据当前磁盘内容生成；项目根目录的版本管理元数据 `.git/` 不计入交付清单。`src/` 单独汇总（目录名带 `-readonly` 后缀表示只读；不含 Git 元数据，按普通文件随仓库提交），其余文件逐项记录字节数与 SHA256。
+核对日期：2026-11-26。此清单依据当前磁盘内容生成；项目根目录的版本管理元数据 `.git/` 不计入交付清单。`src/` 单独汇总（目录名带 `-readonly` 后缀表示只读；不含 Git 元数据，按普通文件随仓库提交），其余文件逐项记录字节数与 SHA256。
 
 ## 1. 当前交付内容
 
 | 项目 | 数量 | 字节数 |
 | --- | --- | --- |
-| 源码副本 `src/imagemagick-readonly/` | 2415 个文件 | 51284306 |
+| 源码副本 `src/imagemagick-readonly/` | 2415 个文件 | 51282718 |
 | 修复补丁 | 61 个文件 | 80558 |
 | PoC 输入 | 63 个文件 | 696868 |
 | 有效案例索引 | 63 条 | 见下方 cases.tsv |
@@ -19,8 +19,10 @@
 
 | 文件 | 字节 | SHA256 |
 | --- | --- | --- |
+| `.gitattributes` | 693 | `2a7f8eba6ea7dd516b0459771c16c9fbced1e5ad22af527cf724d871d5a10b61` |
 | `image/Dockerfile` | 11080 | `9de2597ba33a03670528a17c24e7e724a5934b8f61a2cb7ce44db7a5bbb2c16f` |
 | `payload/cases.tsv` | 12193 | `328b5cf70704eb5a94e933d356c2ce87469222427e7d92f08d1f41ad9bd39a11` |
+| `CWD代码缺陷字典全景视图_2026_在研.xlsx` | 204092 | `702da7c563c2063868dd5bd1176df8f0f89468bbb8e030c2519c27aa13b8a1d9` |
 | `payload/patches/008465f1b8eb05752f8482e9cc2a073f0e978f09.patch` | 14046 | `5f529072eafa4758a2d0f3ca54717fe55b6e646f4ef541dfa3ed51a8afb37dc5` |
 | `payload/patches/0100b8013536d7836566642d69d521fba1d15cf6.patch` | 485 | `9bf61a77f0075d8e8e87811e9f4b0e4d7ff42a507421e0c9c6dca5b78b92560a` |
 | `payload/patches/02eee091d2023d91d15d271ac9e6fe049a6e4c5f.patch` | 699 | `ab37acee28b099bc884d15bdaa602b5de310147779b00f950151d25ea07b9b28` |
@@ -84,16 +86,16 @@
 | `payload/patches/ff0cea4290cb1421cb174f2f26ca03789377a6fb.patch` | 775 | `51dadedbf0c7909e1859d3cdf2bdce568d2ab16e46a504663af5ed4d55e4f1f4` |
 | `payload/pocs/42518438/poc` | 1028 | `7cf8460742c9666b329cd71e4b944e73074b1a8869608c87dc0bc3c541fb05c1` |
 | `payload/pocs/42518471/poc` | 13 | `61bd54c30bc8b0b6e5f8457676af965c41eaf54fc31e67444d33e5904ae035dc` |
-| `payload/pocs/42518560/poc` | 44 | `cb6f28edebe88f866a7c18e5e11aecb681f42df653da5ddc0b410284bd602ef9` |
+| `payload/pocs/42518560/poc` | 43 | `d4406c320a09998edba683670d3f7c236978f57ce7ca00f722eb12af403d87b3` |
 | `payload/pocs/42519182/poc` | 655416 | `41e65256a52649ae9e4cf2c0b7e6487470e2ef7276019b721dbbfa02707128f8` |
 | `payload/pocs/42519416/poc` | 276 | `881f7fd0c44e237d8125f9ae545ff92a66e119df29af18f74b77293d415a71b5` |
-| `payload/pocs/42519504/poc` | 55 | `8b4742351b0b182467d00c1d54a64636d327bf1d101690d6715b166acf00165c` |
+| `payload/pocs/42519504/poc` | 54 | `8cffc42cc41664806f35ae8c00bfcba560a98569c6b25ca7b73716c04579b422` |
 | `payload/pocs/42519749/poc` | 15 | `b5f168d74a22d17d06416f9de6abb08a9b21b32d616e95977b863d364d324dad` |
 | `payload/pocs/42519760/poc` | 9060 | `827f29ca11ccc83f54646e627bdcca34396bbe29805dda69d8a31e701f2d4215` |
 | `payload/pocs/42519915/poc` | 15 | `ddecec5a87903bdb71d448e0f7a736a8665f401098f24865bd2cac87140c6cc4` |
 | `payload/pocs/42520316/poc` | 69 | `3a467251816c1e9b7ad330117cf2a0624ae605d3344e485fa7c66bf913185cd9` |
 | `payload/pocs/42520493/poc` | 192 | `61767618c111520a2850864a14f2dbede1c2a3c54cb25c3fc4b329e3fc4e385f` |
-| `payload/pocs/42520871/poc` | 35 | `0191ea511793921194d7b0983b9cccc54923dbc23c74d193d2e9e4b9aee59d50` |
+| `payload/pocs/42520871/poc` | 34 | `7dd3e2d191d36fab3eb8de7c42e4d94b5d478cbb56f93653aa827b6b0e06210b` |
 | `payload/pocs/42520948/poc` | 130 | `3ce6c44797659d43fdd5b468eff0be1c2f9e94fb2a15755c22e3465d9754de50` |
 | `payload/pocs/42520971/poc` | 32 | `85e7eac2862f1cbd85bc18769c75172c3fdcd899ab468b9e973d59ec620d9991` |
 | `payload/pocs/42521159/poc` | 42 | `bc40f3b08e7e089397f970758a4a7b7a51ec660865fdbc8ae43f419484facbf6` |
@@ -105,7 +107,7 @@
 | `payload/pocs/42521880/poc` | 1031 | `a38a2ce6209acc9781874d20e0b50cd30bb65c453313157210ff58da2f8c7e0b` |
 | `payload/pocs/42522269/poc` | 1 | `6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d` |
 | `payload/pocs/42522303/poc` | 30 | `ce0fbe737d0c4f26ddebeebb0d69514e172d8ee5ca02b272fae5bcd424c580bc` |
-| `payload/pocs/42522513/poc` | 56 | `7a9b08ef12035489731822ddc382ab653a3a7a6d942b562d4b829ead71660595` |
+| `payload/pocs/42522513/poc` | 54 | `e95394bd1ce615160448acf2fd7198c150d9147aff2c9836498283fca80f0305` |
 | `payload/pocs/42522869/poc` | 26 | `952ef150d24256097c525ab1db429229ff50ad3f8d508eb71749856fa4b88206` |
 | `payload/pocs/42523358/poc` | 124 | `59e5e7fe5b2c8f359cd3ecb9075f5ed1ea95916b0f73fa0061d41a554dbb008f` |
 | `payload/pocs/42523502/poc` | 1024 | `02553b9e6b3306e018c207f09dd3fc31daeff62bf163716dff8ab856f6c13710` |
@@ -128,8 +130,8 @@
 | `payload/pocs/42528200/poc` | 130 | `bfaaeb82715113616e2f8aa5cd53cb9b3cb56b21d5a5b5611acc8f051400e340` |
 | `payload/pocs/42528610/poc` | 74 | `d6f888d98a9be771809f23b45d325c227b1b823ac1f96ff15bfcc6af54faedaa` |
 | `payload/pocs/42529799/poc` | 81 | `5c2688bab71f1b8c0e7352f93909b96347e6c83fb46e2ab0cbabd4324cd55950` |
-| `payload/pocs/42530943/poc` | 60 | `5e491c80ae69b0ce3c0abbcce41b1b2d29a9cc2852f37b3860659254cb72655f` |
-| `payload/pocs/42530977/poc` | 36 | `e27242e34b2106cd58f3eda69524e3564d1c6c840f2fd5970f0e49fb62c5e032` |
+| `payload/pocs/42530943/poc` | 59 | `379623c12815df1fcda00ab7b27eb9fcbb5e04c911487a797ee62babc5bc8023` |
+| `payload/pocs/42530977/poc` | 34 | `9f4a70bfaba4815691c17ced1f9e8c2dc4cf10fc9a8ede18679e5004bff10f3e` |
 | `payload/pocs/42531054/poc` | 64 | `d479fa454dcd4eaf88a46d6cca7d10637ee1deed343b42e1dd6d822b040cc159` |
 | `payload/pocs/42531466/poc` | 132 | `d6b3abcff45d52ab4f2cd687c525542fbf1bec9efafce368c20624dd90fbe10a` |
 | `payload/pocs/42532777/poc` | 1 | `36a9e7f1c95b82ffb99743e0c5c4ce95d83c9a430aac59f84ef3cbfab6145068` |
@@ -145,9 +147,9 @@
 | `payload/pocs/42535232/poc` | 18 | `619860351263b9dc7949571cbd771fd47bc98622e124218dd78ef9834d237cec` |
 | `payload/pocs/42535688/poc` | 164 | `59d72c5bfe0d53814257e31b6ee6201571338b253418e8632000924afc66109e` |
 | `payload/pocs/42537011/poc` | 97 | `01215294ed857c185b370958fb78f21be3515bc125dde81fbdd824b50a119312` |
-| `payload/vulnerabilities.json` | 134743 | `6ab62dcdc7a7e483e8ff35bf4a6c97cd0bf508b02ff7b4020c730ac046e025e8` |
-| `README.md` | 20220 | `df6951c5ddd6847a890820bc23d50d080cdad60f49b58b86a1e4eb9c0ffe1463` |
-| `SPECIFICATION.md` | 11880 | `602219d2697e3f692b1cc2802403bc539f3a69490c22263178de42f93b022a3a` |
+| `payload/vulnerabilities.json` | 197478 | `b429c5a2ac40bf7dce2871e50ecf688aaecff4e3029b2abff4eade7c0ed94bdd` |
+| `README.md` | 26634 | `5858d1087f9eb5dd27ff823815d31c232d7d6900f11391be66b7578d00199531` |
+| `SPECIFICATION.md` | 17539 | `bde1543ce92597a4b8da45071830da5ddf86bf05f4707f9c3a016877da9051c6` |
 | `reports/baseline-2204.tsv` | 11186 | `bf28193ffd442fbb6d7eccf417c1224ff736ccb5052e29d4e397b2368ab49348` |
 | `reports/verify-one-by-one.json` | 8564 | `2d990e36b7f9a91b895dc0ee753afb35499514d4c1b20a175e7c125abef12273` |
 | `reports/verify-one.json` | 116 | `a545298ed997051b1ff1b34d6e8f8c1f2a6dbb5d0e0e9decb2abafe96d893e15` |

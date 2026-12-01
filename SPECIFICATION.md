@@ -92,18 +92,47 @@
 {
   "id": "42518438",
   "type": {
-    "crash_type": "Heap-buffer-overflow READ 1",
-    "cwe": "CWE-125",
-    "cwe_name": "Out-of-bounds Read"
+    "crash_type": "Heap-buffer-overflow READ 1"
   },
-  "location": {
-    "file": "源码相对路径",
-    "line": 100,
-    "function": "函数名",
-    "stack": [
-      {"function": "函数名", "file": "源码相对路径"},
-      {"function": "调用者", "file": "源码相对路径"}
-    ]
+  "locations": {
+    "flaws": [
+      {
+        "file": "源码相对路径",
+        "line": 100,
+        "function": "函数名",
+        "cwe": {
+          "base": "CWE-131",
+          "base_name": "Incorrect Calculation of Buffer Size",
+          "variant": null,
+          "variant_name": null
+        },
+        "cwd": {
+          "id": "CWD-1003",
+          "name": "用于内存分配的缓冲区大小计算错误",
+          "source": "dictionary"
+        }
+      }
+    ],
+    "sink": {
+      "file": "源码相对路径",
+      "line": 200,
+      "function": "函数名",
+      "cwe": {
+        "base": "CWE-787",
+        "base_name": "Out-of-bounds Write",
+        "variant": "CWE-121",
+        "variant_name": "Stack-based Buffer Overflow"
+      },
+      "cwd": {
+        "id": "CWD-1028",
+        "name": "数组索引越界",
+        "source": "inferred"
+      },
+      "stack": [
+        {"function": "函数名", "file": "源码相对路径"},
+        {"function": "调用者", "file": "源码相对路径"}
+      ]
+    }
   },
   "code_snippet": {
     "before": "基线代码片段",
@@ -120,10 +149,29 @@
 - `id` 与 TSV 的 `localId` 必须一一对应，集合一致，不能重复或缺失。
 - `patch` 必须与 TSV 一致；补丁正文不重复内嵌到 JSON 中。
 - `before`、`after` 必须来自实际基线和应用随包补丁后的源码，不能仅按上游最新代码填写。
-- `location` 只记录崩溃报告位置（sanitizer 栈顶），`location.line` 是基线中的行号；`code_snippet` 只给 `before`、`after`、`fix_summary`，不重复携带 `file`/`function`/`line`。片段出处就是 `patch` 所指补丁中对应 hunk 的位置，可能与 `location` 不同（崩溃点落在头文件内联函数、修复在被调函数里就是这种情形），需要点明时写在 `description` 或 `fix_summary` 里。
-- `location.stack` 是同一份报告里的调用栈（sanitizer 的 `#N` 帧）：由内向外，只保留源码树内的业务代码帧——去掉 `LLVMFuzzerTestOneInput`、`main` 这类入口和 `*/fuzz/*`、`*_fuzzer.c`/`*_fuzzer.cc` 这类 fuzz 驱动文件，从第一个业务帧开始；路径按报告里的相对写法，最多 10 帧（截断时保留靠内一侧）。每帧只记 `function` 和 `file`，**不记行号**：行号会随修复漂移，而且同一函数里的不同分支在栈上没有区别。
-- `stack` 里必须有一帧的 `function`、`file` 与 `location` 相同（通常是首帧；首帧定位不到源码行时 `location` 取其后的第一个可定位帧，首帧仍原样留在栈里）。栈的用途是把「`location` 相同」的案例分开：位置相同不代表同一个问题，同一个头文件内联函数可以由不同解码器的不同调用路径走到。
-- 判断顺序：先看 `location.stack`；栈也完全相同的案例（同一函数里两处缺陷、或多条 PoC 走同一条调用链）以 `patch` 和 `description` 区分。栈只到函数/文件粒度，同一函数内的不同分支不会体现出来。未知时 `stack` 允许为 `null`。
+- `type.crash_type` 是 ARVO 记录的崩溃现象，与 `cases.tsv` 的 `alert` 一致。
+- `locations` 固定两部分：`flaws` 是缺陷点（补丁里真正改掉缺陷的位置），`sink` 是崩溃报告位置（sanitizer 栈顶）。两部分都记基线中的 `file`、`line`、`function`，且各带自己的 `cwe`。因此 63 个案例是「同一处崩溃可以对应多处缺陷、同一处缺陷也可以对应不同崩溃现象」的多对多关系，不能把位置相同当作案例重复。
+  - `flaws` 是数组，长度不小于 1。一个补丁在多个位置修同一处缺陷时，每个位置记一条（如 `coders/miff.c` 与 `coders/mpc.c` 两份解码器、`string.c` 里两个缓冲区构造函数）；缺陷点恰好就是崩溃位置时只保留一条，即该位置本身，不重复记录同一处。
+  - 每条缺陷点取该处改动的锚点：替换或删除取第一处被替换的基线行，纯插入取插入位置之后的第一个基线行；`function` 取该改动所在的基线函数。为修复新增的辅助函数、头文件声明、ChangeLog 条目、注释、纯排版与纯 `(void)` 强转不单列，必要说明写在 `description` 或 `fix_summary` 里。
+  - `sink.line` 是基线行号；首帧定位不到源码行时取其后的第一个可定位帧（首帧仍原样留在栈里）。
+- `code_snippet` 只给 `before`、`after`、`fix_summary`，不重复携带 `file`/`function`/`line`。片段出处就是 `patch` 所指补丁中对应 hunk 的位置，取第一条缺陷点对应的 hunk；崩溃点落在头文件内联函数、缺陷点在调用方时，两者文件不同，属于正常情况。
+- `locations.sink.stack` 是同一份报告里的调用栈（sanitizer 的 `#N` 帧）：由内向外，只保留源码树内的业务代码帧——去掉 `LLVMFuzzerTestOneInput`、`main` 这类入口和 `*/fuzz/*`、`*_fuzzer.c`/`*_fuzzer.cc` 这类 fuzz 驱动文件，从第一个业务帧开始；路径按报告里的相对写法，最多 10 帧（截断时保留靠内一侧）。每帧只记 `function` 和 `file`，**不记行号**：行号会随修复漂移，而且同一函数里的不同分支在栈上没有区别。
+- `stack` 里必须有一帧的 `function`、`file` 与 `locations.sink` 相同（通常是首帧）。栈的用途是把「`sink` 相同」的案例分开：位置相同不代表同一个问题，同一个头文件内联函数可以由不同解码器的不同调用路径走到。
+- 判断顺序：先看 `locations.sink.stack`；栈也完全相同的案例（同一函数里两处缺陷、或多条 PoC 走同一条调用链）以 `patch` 和 `description` 区分。栈只到函数/文件粒度，同一函数内的不同分支不会体现出来。未知时 `stack` 允许为 `null`。
+- `cwe`（`flaws[]` 每一条与 `sink` 各一份）用 `base` + `variant` 两个槽位表示该位置上的分类层级，各处各记各的，不要求一致：
+  - 分类落在 `Base` 层时，`base`/`base_name` 填该词条，`variant`/`variant_name` 为 `null`。
+  - 分类落在 `Variant` 层时，`variant`/`variant_name` 填该词条，`base`/`base_name` 填它在 CWE 视图 1000 中直接 `ChildOf` 的 Base 祖先（如栈越界写 CWE-121 的 base 为 CWE-787；未初始化变量 CWE-457 的 base 为 CWE-908）。
+  - 越界读写的 Base 统一取 CWE-787（写）和 CWE-125（读）；崩溃报告能区分堆/栈时再补 Variant，栈用 CWE-121、堆用 CWE-122，两者在视图 1000 里都以 CWE-787 为父，`UNKNOWN WRITE` 或 `Negative-size-param` 这类不区分堆栈的报告不补 Variant。
+  - 两个槽位都必须取自 MITRE CWE 词条，且 `Abstraction` 只能是 **`Base` 或 `Variant`**；不得使用 `Pillar`、`Class`、`Compound` 层级，也不得填视图或类别编号（如 CWE-1000、CWE-699）。名称与词条一致。
+  - `sink` 记的是崩溃现象，`flaws` 记的是该处被消除的缺陷类别，两者可以不同。例如同一条案例的 sink 为越界写 CWE-787、缺陷点为长度算术的整数下溢 CWE-191，或者 sink 为未初始化值 CWE-457、缺陷点为未检查返回值 CWE-252。CWE 相同或不同都不构成判定重复的依据，也不得把 CWE 的种类数当作独立漏洞数。
+  - 缺陷点按补丁实际改掉的东西取类：只收紧循环或比较边界（`i < n` → `i < n-1`、`>` → `>=`、把读取挪进边界判断）记 CWE-193；检查读入字节数或函数返回值记 CWE-252；改缓冲区大小计算记 CWE-131；补下标/边界判断、而崩溃本身就是越界读写时，仍记 CWE-787 或 CWE-125。
+  - 同一仓库内保持选择稳定，新增案例沿用已有选择；README 漏洞分布按案例统计时取 `locations.sink` 的主 CWE，按缺陷点统计时用 `flaws` 的全部条目，两者都要列明 `base` 与 `variant` 的组合，Base 与其 Variant 不合并计数。
+- `cwd`（同样 `flaws[]` 每一条与 `sink` 各一份）是 CWE 对应的 CWD 缺陷编号，取自随包的《CWD 代码缺陷字典全景视图》中「关联业界缺陷」列的映射，记 `id`、`name` 和来源 `source`：
+  - 反查顺序为先 `variant`、再 `base`；命中字典时 `source` 为 `dictionary`，`name` 用字典原文。
+  - 字典未收录该 CWE 时（本包为 CWE-125、CWE-787，以及只作 variant 出现的 CWE-121、CWE-196），按该位置的崩溃机制挑字典里语义最近的一条，`source` 为 `inferred`，`name` 用字典原文；这类取值是人工判定，不是字典事实，统计与引用时必须与 `dictionary` 分开。
+  - 连推断也做不出时 `cwd` 为 `null`，不得按名称相近硬凑；README 需把这类位置单列为「未映射」。本包 135 个位置都能落到字典条目或按访问方式推断，没有 `null`。
+  - `cwe` 是分类来源，`cwd` 只是映射或推断结果：不得为了凑出 CWD 而改动 `cwe`，也不得用 `cwd` 判定重复或层级。
+  - README 的 `cwd` 分布要同时给出条目、来源（`dictionary` / `inferred`）以及 sink 案例数与缺陷点数，本包 CWE-908 所在的案例按 variant CWE-457 命中 CWD-1140。
 - 未知的 CWE、源码位置、函数和片段允许使用 `null`，不得猜测填充；其他必需字段必须有效。
 - `description` 必须区分源码缺陷修复、资源限制、测试驱动约束等不同修复方式。
 
@@ -172,9 +220,10 @@ README 必须包含“漏洞分布”章节，依据随包元数据与案例索�
 | 维度 | 必需内容与统计口径 |
 | --- | --- |
 | 总体规模 | 案例数、PoC 数、唯一补丁数；明确案例数不等于独立根因数 |
-| 漏洞类型 | 按主 CWE 分组，列出 CWE 编号、名称、案例数及占比；未知类型单列，不能省略 |
+| 漏洞类型 | 按主 CWE 分组，列出 CWE 编号、名称、Abstraction 层级（`Base` 或 `Variant`）、案例数及占比；未知类型单列，不能省略。混用层级时须说明 Base 与其 Variant 不合并统计 |
+| CWD 分类 | 随包提供 CWD 字典时，按 `cwd.id` 汇总案例数与缺陷点数，并标明每条来自字典映射还是按机制推断（`source`）；字典与推断都不成立的位置单列为「未映射」。CWD 由 CWE 映射而来，不能替代 CWE 统计 |
 | 检测方式 | 按 sanitizer 或项目对应检测方式分组，列出案例数及占比 |
-| 源码模块 | 按 location.file 的目录/模块分组，明确路径规范化和模块划分规则；不能把报告位置直接称为根因位置 |
+| 源码模块 | 按 `locations.sink.file` 的目录/模块分组，可另列 `locations.flaws[].file` 作为对照；明确路径规范化和模块划分规则，不能把报告位置直接称为根因位置 |
 | 输入类别 | 按输入格式、协议或功能入口分组并列出案例数；项目不适用时明确说明 |
 | 补丁对应关系 | 列出每个补丁对应案例数的分布，以及各组补丁数、覆盖案例数；共享补丁给出可追溯的提交或路径 |
 

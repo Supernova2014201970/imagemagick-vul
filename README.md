@@ -47,7 +47,7 @@ docker build -f image/Dockerfile \
   -t imagemagick-vul:13ffeab .
 ```
 
-`APT_PROXY` 只在构建容器能访问该代理时设置；`JOBS` 控制 libc++ 编译并行度（默认 4）；`NORMALIZE_POCS=1`（默认）负责恢复 6 个 PoC 的 LF 字节。
+`APT_PROXY` 只在构建容器能访问该代理时设置；`JOBS` 控制 libc++ 编译并行度（默认 4）；`NORMALIZE_POCS=1`（默认）保留 6 个历史 CRLF PoC 的还原步骤，随包内容已是 LF，该步骤为 no-op。
 
 `/opt/imdt` 在镜像的 `PATH` 首位，脚本可以直接用名字调用；写成绝对路径 `/opt/imdt/build.sh` 效果相同。
 
@@ -76,7 +76,7 @@ docker load -i imagemagick-vul.tar
 1. 以 `ubuntu:22.04` 为基础，只安装编译依赖，不装 ImageMagick 的委托库开发包（freetype、jpeg、png、tiff、webp、openjpeg 等），否则 `hand_repro.cc` 会因新增符号而链接失败。
 2. 下载 LLVM 14.0.6 源码，把 libc++abi、libc++ 以 `-fsanitize=memory` 编译安装到 `/usr/msan`，并检查产物里有 `__msan_` 符号。
 3. 在 `/src/imagemagick` 拉取固定提交 `13ffeab` 的源码（`.git` 只含该提交），断言 HEAD 与工作区干净；源码不打任何补丁。
-4. 复制 `payload/` 到 `/payload`、`scripts/` 到 `/opt/imdt`、`reports/` 到 `/opt/imdt/reports`，并把 6 个受 Windows CRLF 影响的 PoC 还原为 LF。
+4. 复制 `payload/` 到 `/payload`、`scripts/` 到 `/opt/imdt`、`reports/` 到 `/opt/imdt/reports`。随包文件的行尾由根目录 `.gitattributes` 固定（文本 LF、`payload/pocs/**` 按二进制原样保留），因此 `NORMALIZE_POCS=1` 对 6 个历史 CRLF PoC 的还原在当前交付内容上是字节级 no-op。
 5. 用 `ensure_repro` 编译 ASan、MSan 两个基线复现程序，保留 `/out` 产物，清空 `/work`。随包案例不使用 UBSan，`lib.sh` 仍接受 `undefined` 以便测试其他源码。
 6. 断言源码、补丁、PoC、案例数和复现程序的布局。构建阶段不逐个运行 63 个 PoC。
 7. 默认工作目录为 `/opt/imdt`，默认启动 `/bin/bash`。
@@ -193,9 +193,9 @@ verify-one-by-one.sh [--report DIR] [--tree DIR]
 
 `cases.tsv` 的列为 `localId coder sanitizer alert expect_frame poc patch fix_commit`。63 个案例关联 61 个唯一补丁，其中 `60cb93d0` 和 `78eaf41a` 各对应 2 条，其余 59 个补丁各对应 1 条。补丁按 fix commit 命名，内容可能经过适配，因此上游 `git show` 不能代替随包补丁文件。
 
-`vulnerabilities.json` 包含 project、repo、baseline、paths 和 vulnerabilities；各漏洞提供 id、type、location、code_snippet、description 和 patch 路径。`code_snippet` 只含 `before`、`after`、`fix_summary`，不带文件、函数和行号；片段位置就是 `patch` 里对应 hunk 的位置，与 `location`（崩溃报告位置，即 sanitizer 栈顶）可以不同——63 个案例中有 37 个的修复点不在报告文件里（典型是报在 `MagickCore/quantum.h`、`pixel-accessor.h` 等头文件内联函数，修复落在调用方 `coders/*.c`），这种对应关系写在 `description` 开头。
+`vulnerabilities.json` 包含 project、repo、baseline、paths 和 vulnerabilities；各漏洞提供 id、type、locations、code_snippet、description 和 patch 路径。`type` 只保留崩溃现象 `crash_type`；`locations` 分两部分：`flaws` 是缺陷点（补丁真正改掉缺陷的位置）数组，`sink` 是崩溃报告位置（sanitizer 栈顶）对象，两个位置都带 `file`、`line`、`function` 和自己的 `cwe`、`cwd`，`stack` 只挂在 `sink` 下。`cwd` 是按《CWD 代码缺陷字典全景视图》「关联业界缺陷」列对本位置 `cwe` 的反查结果（先 `variant` 再 `base`），记 `{id, name, source}`：字典命中为 `source: "dictionary"`；字典未收录的 CWE-125、CWE-787、CWE-121、CWE-122、CWE-196 按崩溃机制选字典里语义最近的一条，记 `source: "inferred"`（人工判定，不是字典事实）。135 个位置中 108 个是字典映射、27 个是按崩溃机制推断，没有 `null`。`flaws` 长度不小于 1：63 个案例共 72 个缺陷点，9 个案例有 2 个（如 42525647 同时改 `coders/miff.c` 与 `coders/mpc.c` 两份解码器，42527699 同时改 `string.c` 的两个缓冲区构造函数），其余 54 个案例各 1 个；缺陷点与崩溃点重合时只记一条。所有 `line` 都是基线行号，缺陷点取该处改动的锚点（替换或删除取首个被替换的基线行，纯插入取插入位置之后的第一个基线行，因此纯插入的锚点有时落在空行或注释行上），新增的辅助函数、头文件声明和 ChangeLog 改动不单列。72 个缺陷点中 44 个不在 `sink` 所在文件（典型是崩溃报在 `MagickCore/quantum.h`、`pixel-accessor.h` 等头文件内联函数，缺陷在调用方 `coders/*.c`），20 个案例至少有一个缺陷点的 CWE 组合与 `sink` 不同；这种对应关系写在 `description` 开头。`code_snippet` 只含 `before`、`after`、`fix_summary`，不带文件、函数和行号；片段位置对应第一条缺陷点。
 
-`location.stack` 是报告里的调用链，从第一个业务帧开始（去掉 `Magick++/fuzz/encoder_fuzzer.cc` 里的 `LLVMFuzzerTestOneInput`），由内向外、最多 10 帧（本包 5–10 帧；每帧只记函数和文件，不记行号），`stack` 里必有一帧的函数、文件与 `location` 相同（通常是首帧；42518438 的首帧 `PushLongPixel`（`./MagickCore/quantum-private.h`）定位不到源码行，`location` 因此用其后第一个可定位的 `ImportQuantumPixels`）。63 条案例分布在 44 个位置上，其中 12 个位置被多条案例共享，`stack` 到函数/文件粒度把 9 个完全分开：`MagickCore/quantum.h:116 ScaleQuantumToChar` 的 7 条分别经 `WriteTXTImage`、`WritePALMImage`、`WriteVIFFImage`、`WritePICTImage`、`WritePCXImage`、`WriteSUNImage`、`WriteMIFFImage` 写出，`MagickCore/image.c:3700 PushColormapIndex` 的 4 条分别来自 `ReadVIFFImage`、`ReadMACImage`、`ReadTIMImage`、`ReadPDBImage`。剩下 3 个位置（`MagickCore/locale.c:1518`、`MagickCore/xml-tree.c:1722`、`MagickCore/draw.c:1597`）两条案例的栈完全相同，要靠 `patch` 和 `description` 区分。
+`locations.sink.stack` 是报告里的调用链，从第一个业务帧开始（去掉 `Magick++/fuzz/encoder_fuzzer.cc` 里的 `LLVMFuzzerTestOneInput`），由内向外、最多 10 帧（本包 5–10 帧；每帧只记函数和文件，不记行号），`stack` 里必有一帧的函数、文件与 `locations.sink` 相同（通常是首帧；42518438 的首帧 `PushLongPixel`（`./MagickCore/quantum-private.h`）定位不到源码行，`locations.sink` 因此用其后第一个可定位的 `ImportQuantumPixels`）。63 条案例的 sink 分布在 44 个位置上，其中 12 个位置被多条案例共享，`stack` 到函数/文件粒度把 9 个完全分开：`MagickCore/quantum.h:116 ScaleQuantumToChar` 的 7 条分别经 `WriteTXTImage`、`WritePALMImage`、`WriteVIFFImage`、`WritePICTImage`、`WritePCXImage`、`WriteSUNImage`、`WriteMIFFImage` 写出，`MagickCore/image.c:3700 PushColormapIndex` 的 4 条分别来自 `ReadVIFFImage`、`ReadMACImage`、`ReadTIMImage`、`ReadPDBImage`。剩下 3 个位置（`MagickCore/locale.c:1518`、`MagickCore/xml-tree.c:1722`、`MagickCore/draw.c:1597`）两条案例的栈完全相同，要靠 `patch` 和 `description` 区分。
 
 当前随包报告全部来自 Ubuntu 22.04 镜像（`--tree /src/imagemagick`）：`reports/verify.json` 与 `reports/verify-one.json` 是 2026-11-25 在新构建镜像内重跑的结果；`reports/verify-one-by-one.json` 和 `reports/baseline-2204.tsv` 是 2026-11-23 同工具链镜像的 63 条逐补丁运行和基线逐条明细（TSV 带 PRETTY_NAME、glibc、clang 版本及每条 `SUMMARY:`）。三个 JSON 仍不包含运行日期、环境及实际摘要：
 
@@ -214,15 +214,56 @@ Windows 上本地源码副本的可执行权限可能与 Linux 有差异。需�
 
 ### 7.1 按 CWE 类型
 
-每个案例按元数据中的主 CWE 计一次；占比以 63 个案例为分母，四舍五入至一位小数（合计因舍入为 100.1%）。
+每个案例按元数据中的主 CWE 计一次，主 CWE 取 `locations.sink`（崩溃现象）；占比以 63 个案例为分母，四舍五入至一位小数（合计因舍入为 100.1%）。层级取自 MITRE CWE 词条的 `Abstraction`，本表只出现 `Base` 和 `Variant`；越界写的 Base 统一为 CWE-787，报告能区分堆/栈时再补 Variant（栈用 CWE-121，堆用 CWE-122，两者在视图 1000 里都以 CWE-787 为父），报告写 `UNKNOWN WRITE` 或 `Negative-size-param` 时不补 Variant。统计时按案例各计一次，不把 Base 与其 Variant 合并，也不把同一案例 `flaws` 里的缺陷点 CWE 并入。
 
-| CWE | 类型 | 案例数 | 占比 |
+| 主 CWE（base / variant） | 层级 | 类型 | 案例数 | 占比 |
+| --- | --- | --- | --- | --- |
+| CWE-908 / CWE-457 | Base / Variant | Use of Uninitialized Resource / Use of Uninitialized Variable | 43 | 68.3% |
+| CWE-787 / CWE-122 | Base / Variant | Out-of-bounds Write / Heap-based Buffer Overflow | 8 | 12.7% |
+| CWE-125 | Base | Out-of-bounds Read | 8 | 12.7% |
+| CWE-787 | Base | Out-of-bounds Write | 2 | 3.2% |
+| CWE-787 / CWE-121 | Base / Variant | Out-of-bounds Write / Stack-based Buffer Overflow | 2 | 3.2% |
+| 合计 | — | — | 63 | 100.1% |
+
+修改点（`locations.flaws` 的全部条目，共 72 个缺陷点）侧的 CWE 另计一表，用来说明同一个案例的崩溃现象与缺陷类别并不总是同类，因此不能拿这一侧与上表相加或互相校验。
+
+| 缺陷点 CWE（base / variant） | 层级 | 缺陷点数 | 占比 |
 | --- | --- | --- | --- |
-| CWE-457 | Use of Uninitialized Variable | 43 | 68.3% |
-| CWE-787 | Out-of-bounds Write | 10 | 15.9% |
-| CWE-125 | Out-of-bounds Read | 8 | 12.7% |
-| CWE-121 | Stack-based Buffer Overflow | 2 | 3.2% |
-| 合计 | — | 63 | 100.0% |
+| CWE-908 / CWE-457 | Base / Variant | 45 | 62.5% |
+| CWE-131 | Base | 8 | 11.1% |
+| CWE-193 | Base | 5 | 6.9% |
+| CWE-787 | Base | 4 | 5.6% |
+| CWE-252 | Base | 3 | 4.2% |
+| CWE-125 | Base | 3 | 4.2% |
+| CWE-170 | Base | 1 | 1.4% |
+| CWE-191 | Base | 1 | 1.4% |
+| CWE-681 / CWE-196 | Base / Variant | 1 | 1.4% |
+| CWE-1286 | Base | 1 | 1.4% |
+| 合计 | — | 72 | 100.3% |
+
+缺陷点侧的 CWE 按补丁实际改掉的东西取类：只收紧循环或比较边界（`i < n` → `i < n-1`、`>` → `>=`、把读取挪进边界判断）记 CWE-193，检查读入字节数或函数返回值记 CWE-252，改缓冲区大小计算记 CWE-131；补下标/边界判断、崩溃本身就是越界读写时仍记 CWE-787 或 CWE-125。
+
+两侧 CWE 组合不同的是 20 个案例，例如 42523879 的 sink 为越界写 CWE-787、缺陷点为长度算术的整数下溢 CWE-191，42521170 的 sink 为未初始化值 CWE-457、缺陷点为未检查返回值 CWE-252。
+
+`cwd` 由 `cwe` 按《CWD 代码缺陷字典全景视图》的「关联业界缺陷」列反查而来（先 `variant` 再 `base`），因此它随 `cwe` 走，不是独立分类。字典没有收录 CWE-125、CWE-787（以及只作为 variant 出现的 CWE-121、CWE-122、CWE-196），这些位置的 27 条按崩溃机制挑字典里语义最近的一条，标 `source: "inferred"`；108 条是字典映射，标 `source: "dictionary"`，两类不能混算。下表按 sink（63 个案例）和 flaws（72 个缺陷点）分别计数。
+
+| CWD | 名称 | 来源 | 案例数（sink） | 缺陷点数（flaws） |
+| --- | --- | --- | --- | --- |
+| CWD-1140 | 使用未初始化的资源 | 字典 | 43 | 45 |
+| CWD-1028 | 数组索引越界 | 推断 | 10 | 4 |
+| CWD-1003 | 用于内存分配的缓冲区大小计算错误 | 字典 | 0 | 8 |
+| CWD-1297 | 差一错误 | 字典 / 推断 | 1 | 5 |
+| CWD-1029 | 指针偏移量超出范围 | 推断 | 4 | 1 |
+| CWD-1216 | 函数的返回值未检查 | 字典 | 0 | 3 |
+| CWD-1016 | 内存操作函数的目的缓冲区访问长度设置不正确 | 推断 | 2 | 1 |
+| CWD-1040 | 不正确的null结束符 | 字典 / 推断 | 2 | 1 |
+| CWD-1015 | 内存操作函数的源缓冲区访问长度设置不正确 | 推断 | 1 | 1 |
+| CWD-1182 | 数值类型间转换错误 | 字典 | 0 | 1 |
+| CWD-1296 | 整数溢出 | 字典 | 0 | 1 |
+| CWD-1622 | 输入的语法合法性验证不当 | 字典 | 0 | 1 |
+| 合计 | — | — | 63 | 72 |
+
+推断按崩溃点的**访问方式**分，而不是按根因（根因已由 `flaws` 侧的 CWE 记录）：显式下标或坐标算出的地址越界记 CWD-1028（如 `imbuf[imsx*y+x]`、`blocks[j]`、`colormap_index[color]`、`dash_polygon[j]`、`colorspace[i]`、`token[i-offset-1]`、`info.scale[index]`）；指针沿缓冲区推进越过末尾记 CWD-1029（如 `xml-tree.c` 的解析扫描、`TraceEllipse` 里 `p+=p->coordinates` 写到 `TracePoint`）；`memcpy`/`memset` 的长度参数不对记 CWD-1015（读源）或 CWD-1016（写目的）；按 C 字符串读但缓冲没有结尾 NUL 记 CWD-1040（`ParseEntities` 按 `extent` 分配、`NewXMLTree` 读未读入的 profile）；循环边界多读一次记 CWD-1297（42518438 的 `PushLongPixel` 越过 `number_pixels` 循环尾）。`TracePoint` 的两条（42524289、42530943）之所以记 1029 而不是 1028，是因为代码里没有下标——是 `p` 指针一路自增走出 `points_extent` 估算出的数组，缺陷点侧对应的正是容量估算（CWE-131）。
 
 ### 7.2 按检测器
 
@@ -236,9 +277,9 @@ Windows 上本地源码副本的可执行权限可能与 Linux 有差异。需�
 
 ### 7.3 按源码模块
 
-按 `location.file` 规范化掉开头的 `./` 后的首级目录统计，每个案例计一次。这是元数据记录位置的分布，不代表补丁修改文件或根因位置的分布。
+按 `locations.sink.file` 规范化掉开头的 `./` 后的首级目录统计，每个案例计一次；72 个缺陷点按同一口径分别是 `coders` 50 个、`MagickCore` 22 个，用来说明崩溃多报在 `MagickCore` 的头文件内联函数、缺陷多在 `coders` 的解码器里。这仍是元数据记录位置的分布，不能把报告位置直接称为根因位置。
 
-| 模块 | 案例数 | 占比 |
+| 模块 | 案例数（sink） | 占比 |
 | --- | --- | --- |
 | `MagickCore` | 52 | 82.5% |
 | `coders` | 11 | 17.5% |
