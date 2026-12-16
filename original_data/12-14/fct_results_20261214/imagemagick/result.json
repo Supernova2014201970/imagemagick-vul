@@ -1,0 +1,112 @@
+{
+  "external_id": "external/imagemagick/13ffea",
+  "token_usage": {
+    "input": {
+      "total": 823800000,
+      "uncached": null,
+      "cache_read": 771076800,
+      "cache_write": null
+    },
+    "output": {
+      "total": null,
+      "non_reasoning": null,
+      "reasoning": null
+    },
+    "total": 823800000
+  },
+  "elapsed_seconds": "677940.00",
+  "answer": {
+    "total": 11,
+    "defect_list": [
+      {
+        "defect_id": "CWD-1026",
+        "defect_name": "访问已释放内存",
+        "file_path": "PerlMagick/Magick.xs",
+        "function_name": "CLONE",
+        "line": "3210",
+        "source": "findings/imagemagick-13ffeabe-261204/bug1.md"
+      },
+      {
+        "defect_id": "CWD-1026",
+        "defect_name": "访问已释放内存",
+        "file_path": "MagickCore/xwindow.c",
+        "function_name": "XGetWindowImage",
+        "line": "3963",
+        "source": "findings/imagemagick-13ffeabe-261204/bug2.md"
+      },
+      {
+        "defect_id": "CWD-1026",
+        "defect_name": "访问已释放内存",
+        "file_path": "MagickCore/log.c",
+        "function_name": "CloseMagickLog",
+        "line": "359",
+        "source": "findings/imagemagick-13ffeabe-261204/bug3.md"
+      },
+      {
+        "defect_id": "CWD-1026",
+        "defect_name": "访问已释放内存",
+        "file_path": "MagickCore/splay-tree.c",
+        "function_name": "GetValueFromSplayTree",
+        "line": "948",
+        "source": "findings/imagemagick-13ffeabe-261204/bug4.md"
+      },
+      {
+        "defect_id": "CWD-1132",
+        "defect_name": "在多线程上下文中对共享数据的非同步访问",
+        "file_path": "MagickCore/compare.c",
+        "function_name": "SimilarityImage",
+        "line": "2261",
+        "source": "findings/imagemagick-13ffeabe-261204/bug6.md"
+      },
+      {
+        "defect_id": "CWD-1132",
+        "defect_name": "在多线程上下文中对共享数据的非同步访问",
+        "file_path": "MagickCore/draw.c",
+        "function_name": "DrawGradientImage",
+        "line": "3425",
+        "source": "findings/imagemagick-13ffeabe-261204/bug5.md"
+      },
+      {
+        "defect_id": "CWD-1132",
+        "defect_name": "在多线程上下文中对共享数据的非同步访问",
+        "file_path": "MagickCore/fx.c",
+        "function_name": "FxEvaluateSubexpression",
+        "line": "2314",
+        "source": "findings/imagemagick-13ffeabe-261204/bug7.md"
+      },
+      {
+        "defect_id": "CWD-1119",
+        "defect_name": "检查时间与使用时间(TOCTOU)的竞争条件",
+        "file_path": "MagickCore/property.c",
+        "function_name": "SetImageProperty",
+        "line": "4022",
+        "source": "findings/imagemagick-13ffeabe-261204/bug8.md"
+      },
+      {
+        "defect_id": "CWD-1119",
+        "defect_name": "检查时间与使用时间(TOCTOU)的竞争条件",
+        "file_path": "MagickCore/artifact.c",
+        "function_name": "SetImageArtifact",
+        "line": "458",
+        "source": "findings/imagemagick-13ffeabe-261204/bug9.md"
+      },
+      {
+        "defect_id": "CWD-1119",
+        "defect_name": "检查时间与使用时间(TOCTOU)的竞争条件",
+        "file_path": "MagickCore/profile.c",
+        "function_name": "SetImageProfile",
+        "line": "1634",
+        "source": "findings/imagemagick-13ffeabe-261204/bug8.md"
+      },
+      {
+        "defect_id": "CWD-1119",
+        "defect_name": "检查时间与使用时间(TOCTOU)的竞争条件",
+        "file_path": "MagickCore/option.c",
+        "function_name": "SetImageOption",
+        "line": "3242",
+        "source": "findings/imagemagick-13ffeabe-261204/bug8.md"
+      }
+    ]
+  },
+  "source_tool": "fmbot-fct"
+}
