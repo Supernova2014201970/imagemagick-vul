@@ -1,0 +1,768 @@
+{
+  "external_id": "external/ffmpeg/17f63d",
+  "token_usage": {
+    "input": {
+      "total": 42156,
+      "uncached": 20268,
+      "cache_read": 21888,
+      "cache_write": 0
+    },
+    "output": {
+      "total": 533,
+      "non_reasoning": null,
+      "reasoning": null
+    },
+    "total": 42689
+  },
+  "elapsed_seconds": "146203.14",
+  "answer": {
+    "total": 93,
+    "defect_list": [
+      {
+        "defect_id": "CWD-1296",
+        "defect_name": "整数溢出",
+        "file_path": "libavcodec/diracdec.c",
+        "function_name": "global_mv",
+        "line": "1392",
+        "source": "2adc490e8b2f03e7d30476b2589caeb3"
+      },
+      {
+        "defect_id": "CWD-1296",
+        "defect_name": "整数溢出",
+        "file_path": "libavcodec/aacadtsdec.c",
+        "function_name": "avpriv_aac_parse_header",
+        "line": "67",
+        "source": "b164fbbf58ac62c4b77b2b5ae933701e"
+      },
+      {
+        "defect_id": "CWD-1296",
+        "defect_name": "整数溢出",
+        "file_path": "libavcodec/alsdec.c",
+        "function_name": "multiply",
+        "line": "1404",
+        "source": "b78d58112dc817ba396d31f5502324fe"
+      },
+      {
+        "defect_id": "CWD-1296",
+        "defect_name": "整数溢出",
+        "file_path": "libavcodec/mlpdsp.c",
+        "function_name": "ff_mlp_pack_output",
+        "line": "116",
+        "source": "8e92be854a5aad662a5aebcf017115cf"
+      },
+      {
+        "defect_id": "CWD-1296",
+        "defect_name": "整数溢出",
+        "file_path": "libavcodec/mlpdsp.c",
+        "function_name": "ff_mlp_pack_output",
+        "line": "120",
+        "source": "761f194a9799dbf5af5734bf90ed3815"
+      },
+      {
+        "defect_id": "CWD-1296",
+        "defect_name": "整数溢出",
+        "file_path": "libavcodec/mlpdsp.c",
+        "function_name": "ff_mlp_rematrix_channel",
+        "line": "82",
+        "source": "75636302e2d135535adb91a23d0150f7"
+      },
+      {
+        "defect_id": "CWD-1296",
+        "defect_name": "整数溢出",
+        "file_path": "libavcodec/mlpdec.c",
+        "function_name": "generate_2_noise_channels",
+        "line": "1002",
+        "source": "afdf905fbdf7d90fb965bbad45b8a11a"
+      },
+      {
+        "defect_id": "CWD-1296",
+        "defect_name": "整数溢出",
+        "file_path": "libavcodec/lagarith.c",
+        "function_name": "lag_read_prob_header",
+        "line": "194",
+        "source": "a957ed091084bad3d58f076969fa1485"
+      },
+      {
+        "defect_id": "CWD-1296",
+        "defect_name": "整数溢出",
+        "file_path": "libavcodec/mpeg4videodec.c",
+        "function_name": "mpeg4_decode_sprite_trajectory",
+        "line": "246",
+        "source": "3c59680a22488456fc8d98676754fad8"
+      },
+      {
+        "defect_id": "CWD-1296",
+        "defect_name": "整数溢出",
+        "file_path": "libavcodec/mpeg4videodec.c",
+        "function_name": "mpeg4_decode_sprite_trajectory",
+        "line": "287",
+        "source": "600faab11913a4aab69f53b8fef5b7e3"
+      },
+      {
+        "defect_id": "CWD-1296",
+        "defect_name": "整数溢出",
+        "file_path": "libavcodec/mpeg4videodec.c",
+        "function_name": "mpeg4_decode_sprite_trajectory",
+        "line": "335",
+        "source": "64d3edcda5ddcbde3e60b82485b3e011"
+      },
+      {
+        "defect_id": "CWD-1296",
+        "defect_name": "整数溢出",
+        "file_path": "libavcodec/mlpdec.c",
+        "function_name": "read_access_unit",
+        "line": "1174",
+        "source": "aa626ecae68e6b86fa2384eb5402f66c"
+      },
+      {
+        "defect_id": "CWD-1296",
+        "defect_name": "整数溢出",
+        "file_path": "libavformat/genh.c",
+        "function_name": "genh_read_packet",
+        "line": "177",
+        "source": "8bf04c30909cb65f8222a4c5be35e42a"
+      },
+      {
+        "defect_id": "CWD-1296",
+        "defect_name": "整数溢出",
+        "file_path": "libavformat/hls.c",
+        "function_name": "parse_playlist",
+        "line": "735",
+        "source": "c7db128f82de4d9401bb8e55ad106212"
+      },
+      {
+        "defect_id": "CWD-1296",
+        "defect_name": "整数溢出",
+        "file_path": "libavformat/dsicin.c",
+        "function_name": "cin_read_packet",
+        "line": "185",
+        "source": "0238af1034681c0b0e65dc44c0428e44"
+      },
+      {
+        "defect_id": "CWD-1296",
+        "defect_name": "整数溢出",
+        "file_path": "libavformat/tedcaptionsdec.c",
+        "function_name": "parse_int",
+        "line": "184",
+        "source": "f5407329cc3586fdd7482d4038abb710"
+      },
+      {
+        "defect_id": "CWD-1296",
+        "defect_name": "整数溢出",
+        "file_path": "libavformat/utils.c",
+        "function_name": "av_get_frame_filename2",
+        "line": "4562",
+        "source": "5d41d39026bec19bab8c619a0e841217"
+      },
+      {
+        "defect_id": "CWD-1296",
+        "defect_name": "整数溢出",
+        "file_path": "libavformat/wavdec.c",
+        "function_name": "w64_read_header",
+        "line": "845",
+        "source": "9853fde0a258016541d1e3142c7a022b"
+      },
+      {
+        "defect_id": "CWD-1296",
+        "defect_name": "整数溢出",
+        "file_path": "libavresample/resample.c",
+        "function_name": "ff_audio_resample_init",
+        "line": "179",
+        "source": "2db479e849581e56d5193cb8994f47fc"
+      },
+      {
+        "defect_id": "CWD-1296",
+        "defect_name": "整数溢出",
+        "file_path": "libavformat/matroskadec.c",
+        "function_name": "matroska_parse_rm_audio",
+        "line": "2882",
+        "source": "c3ac8e3cc1db4720d9e0fda7c801a7bc"
+      },
+      {
+        "defect_id": "CWD-1298",
+        "defect_name": "除0错误",
+        "file_path": "libavcodec/dsddec.c",
+        "function_name": "decode_frame",
+        "line": "74",
+        "source": "76ccdf27b63ba80e8872c4a8214d5167"
+      },
+      {
+        "defect_id": "CWD-1296",
+        "defect_name": "整数溢出",
+        "file_path": "ffmpeg_opt.c",
+        "function_name": "opt_target",
+        "line": "2709",
+        "source": "038e0bed2dbb32314a0cc1acb8ff0e07"
+      },
+      {
+        "defect_id": "CWD-1298",
+        "defect_name": "除0错误",
+        "file_path": "libavfilter/vf_fade.c",
+        "function_name": "init",
+        "line": "72",
+        "source": "6214f3fae5aec89a917d8f7bfd2095b0"
+      },
+      {
+        "defect_id": "CWD-1298",
+        "defect_name": "除0错误",
+        "file_path": "libavfilter/vf_minterpolate.c",
+        "function_name": "interpolate",
+        "line": "1065",
+        "source": "a95695b29b4e930dcacd83074c5b8513"
+      },
+      {
+        "defect_id": "CWD-1298",
+        "defect_name": "除0错误",
+        "file_path": "libavformat/brstm.c",
+        "function_name": "read_seek",
+        "line": "450",
+        "source": "c99f99d1d3c7da3870d5990a1cf04ae9"
+      },
+      {
+        "defect_id": "CWD-1015",
+        "defect_name": "内存操作函数的源缓冲区访问长度设置不正确",
+        "file_path": "libavcodec/iff.c",
+        "function_name": "decode_deep_rle32",
+        "line": "705",
+        "source": "5d5c604f64ec753062fa058b662ce47c"
+      },
+      {
+        "defect_id": "CWD-1015",
+        "defect_name": "内存操作函数的源缓冲区访问长度设置不正确",
+        "file_path": "libavcodec/fic.c",
+        "function_name": "fic_decode_frame",
+        "line": "419",
+        "source": "ecec71cefeba93be1f9f638857cd0b2c"
+      },
+      {
+        "defect_id": "CWD-1031",
+        "defect_name": "空指针解引用",
+        "file_path": "libavcodec/crystalhd.c",
+        "function_name": "opaque_list_pop",
+        "line": "231",
+        "source": "c1793b58aa1e64a237f02cea444144da"
+      },
+      {
+        "defect_id": "CWD-1031",
+        "defect_name": "空指针解引用",
+        "file_path": "libavfilter/asrc_flite.c",
+        "function_name": "uninit",
+        "line": "199",
+        "source": "d2fef9653a80d8a79418f418ab508813"
+      },
+      {
+        "defect_id": "CWD-1031",
+        "defect_name": "空指针解引用",
+        "file_path": "libavfilter/aeval.c",
+        "function_name": "parse_channel_expressions",
+        "line": "156",
+        "source": "f3651145214fd26791d5ab651da92e96"
+      },
+      {
+        "defect_id": "CWD-1031",
+        "defect_name": "空指针解引用",
+        "file_path": "libavformat/ftp.c",
+        "function_name": "ftp_parse_entry_mlsd",
+        "line": "954",
+        "source": "fa8ea774fbef550c209340060b4a8f4f"
+      },
+      {
+        "defect_id": "CWD-1028",
+        "defect_name": "数组索引越界",
+        "file_path": "libavcodec/atrac3plus.c",
+        "function_name": "decode_channel_wordlen",
+        "line": "460",
+        "source": "51810c5b38c01fda3def2cf60f2952a1"
+      },
+      {
+        "defect_id": "CWD-1028",
+        "defect_name": "数组索引越界",
+        "file_path": "libavcodec/adpcm.c",
+        "function_name": "adpcm_decode_frame",
+        "line": "925",
+        "source": "ba32cab882504441a5ac650563d228aa"
+      },
+      {
+        "defect_id": "CWD-1028",
+        "defect_name": "数组索引越界",
+        "file_path": "libavcodec/fic.c",
+        "function_name": "fic_decode_frame",
+        "line": "315",
+        "source": "8644257a0e5822fd4a466cfda67f4572"
+      },
+      {
+        "defect_id": "CWD-1028",
+        "defect_name": "数组索引越界",
+        "file_path": "libavcodec/diracdec.c",
+        "function_name": "decode_hq_slice",
+        "line": "835",
+        "source": "e5dd6769a1e328b209f6bf745e8620bd"
+      },
+      {
+        "defect_id": "CWD-1028",
+        "defect_name": "数组索引越界",
+        "file_path": "libavcodec/fmvc.c",
+        "function_name": "decode_frame",
+        "line": "479",
+        "source": "8051ecf91a8dac3aa4bcad97de6887fb"
+      },
+      {
+        "defect_id": "CWD-1028",
+        "defect_name": "数组索引越界",
+        "file_path": "libavcodec/flicvideo.c",
+        "function_name": "flic_decode_frame_24BPP",
+        "line": "882",
+        "source": "1350a7155d9691a785a374f8975195ee"
+      },
+      {
+        "defect_id": "CWD-1028",
+        "defect_name": "数组索引越界",
+        "file_path": "libavcodec/mjpegdec.c",
+        "function_name": "ff_mjpeg_decode_sof",
+        "line": "616",
+        "source": "775a84f358dae25e2125b0bfdbce06e3"
+      },
+      {
+        "defect_id": "CWD-1028",
+        "defect_name": "数组索引越界",
+        "file_path": "libavcodec/mlpdec.c",
+        "function_name": "read_matrix_params",
+        "line": "726",
+        "source": "ac46c4be65be4d4821fcba24335c5edc"
+      },
+      {
+        "defect_id": "CWD-1028",
+        "defect_name": "数组索引越界",
+        "file_path": "libavcodec/mlpdec.c",
+        "function_name": "read_matrix_params",
+        "line": "737",
+        "source": "3d10cbcf9d1a94e067269f56b48064c5"
+      },
+      {
+        "defect_id": "CWD-1028",
+        "defect_name": "数组索引越界",
+        "file_path": "libavcodec/ralf.c",
+        "function_name": "decode_frame",
+        "line": "482",
+        "source": "dd52efe09685c90f6656d7353cd8b61f"
+      },
+      {
+        "defect_id": "CWD-1028",
+        "defect_name": "数组索引越界",
+        "file_path": "libavcodec/iff.c",
+        "function_name": "extract_header",
+        "line": "360",
+        "source": "9100286b2007d5ea14328aca5cc17e24"
+      },
+      {
+        "defect_id": "CWD-1028",
+        "defect_name": "数组索引越界",
+        "file_path": "libavcodec/qdm2.c",
+        "function_name": "qdm2_fft_init_coefficient",
+        "line": "1244",
+        "source": "4f8eaaa96c5bcfe7d89515a5e0c78485"
+      },
+      {
+        "defect_id": "CWD-1028",
+        "defect_name": "数组索引越界",
+        "file_path": "libavcodec/scpr.c",
+        "function_name": "decode_unit",
+        "line": "268",
+        "source": "050d218a9bf08e3d3aa1afd383c94e12"
+      },
+      {
+        "defect_id": "CWD-1028",
+        "defect_name": "数组索引越界",
+        "file_path": "libavcodec/eatgq.c",
+        "function_name": "tgq_decode_block",
+        "line": "79",
+        "source": "032126a48269ef35fb0b551b9d2af928"
+      },
+      {
+        "defect_id": "CWD-1028",
+        "defect_name": "数组索引越界",
+        "file_path": "libavcodec/eatqi.c",
+        "function_name": "tqi_decode_frame",
+        "line": "136",
+        "source": "6c818a6b06d550ab2bfe4299421eb5cd"
+      },
+      {
+        "defect_id": "CWD-1028",
+        "defect_name": "数组索引越界",
+        "file_path": "libavfilter/af_chorus.c",
+        "function_name": "init",
+        "line": "134",
+        "source": "ada39dbd4c9c399c77927f193a7cc50f"
+      },
+      {
+        "defect_id": "CWD-1028",
+        "defect_name": "数组索引越界",
+        "file_path": "libavfilter/af_ladspa.c",
+        "function_name": "set_control",
+        "line": "369",
+        "source": "68b51d8e601719ee1de0abebf1558f91"
+      },
+      {
+        "defect_id": "CWD-1028",
+        "defect_name": "数组索引越界",
+        "file_path": "libavcodec/xpmdec.c",
+        "function_name": "xpm_decode_frame",
+        "line": "374",
+        "source": "aa53f7c357270ca0da76acf651e73871"
+      },
+      {
+        "defect_id": "CWD-1028",
+        "defect_name": "数组索引越界",
+        "file_path": "libavfilter/vf_edgedetect.c",
+        "function_name": "gaussian_blur",
+        "line": "128",
+        "source": "3ded9ae21f13518be445c01c38e2f3fc"
+      },
+      {
+        "defect_id": "CWD-1028",
+        "defect_name": "数组索引越界",
+        "file_path": "libavfilter/vf_edgedetect.c",
+        "function_name": "gaussian_blur",
+        "line": "149",
+        "source": "698e108befc8adcec317b25a9a6fbeca"
+      },
+      {
+        "defect_id": "CWD-1028",
+        "defect_name": "数组索引越界",
+        "file_path": "libavfilter/vf_edgedetect.c",
+        "function_name": "gaussian_blur",
+        "line": "155",
+        "source": "6858ea2f64b818ca911d3e721f6e3360"
+      },
+      {
+        "defect_id": "CWD-1028",
+        "defect_name": "数组索引越界",
+        "file_path": "libavfilter/vf_edgedetect.c",
+        "function_name": "double_threshold",
+        "line": "263",
+        "source": "e5e2fec7c495abfed9ac94b9d1d117f5"
+      },
+      {
+        "defect_id": "CWD-1028",
+        "defect_name": "数组索引越界",
+        "file_path": "libavfilter/vf_deshake.c",
+        "function_name": "block_contrast",
+        "line": "200",
+        "source": "864c147c6cc2f21f7f0f5c92386907ed"
+      },
+      {
+        "defect_id": "CWD-1028",
+        "defect_name": "数组索引越界",
+        "file_path": "libavfilter/vf_edgedetect.c",
+        "function_name": "gaussian_blur",
+        "line": "125",
+        "source": "ba264f0df819713186e38458fc601da4"
+      },
+      {
+        "defect_id": "CWD-1028",
+        "defect_name": "数组索引越界",
+        "file_path": "libavformat/aadec.c",
+        "function_name": "aa_read_header",
+        "line": "198",
+        "source": "de5032acf8f30b28fcac656f1db7a6e7"
+      },
+      {
+        "defect_id": "CWD-1028",
+        "defect_name": "数组索引越界",
+        "file_path": "libavformat/asfdec_o.c",
+        "function_name": "asf_read_header",
+        "line": "1756",
+        "source": "26b8c9a47274b4c8fc312d1585cf0bc5"
+      },
+      {
+        "defect_id": "CWD-1028",
+        "defect_name": "数组索引越界",
+        "file_path": "libavformat/asfdec_o.c",
+        "function_name": "asf_read_picture",
+        "line": "425",
+        "source": "d80528277e4d33781925bb5e47e20f06"
+      },
+      {
+        "defect_id": "CWD-1028",
+        "defect_name": "数组索引越界",
+        "file_path": "libavformat/http.c",
+        "function_name": "store_icy",
+        "line": "1481",
+        "source": "a5c5939c47941ef4f58ad27a9bbd5efa"
+      },
+      {
+        "defect_id": "CWD-1028",
+        "defect_name": "数组索引越界",
+        "file_path": "libavfilter/vf_yadif.c",
+        "function_name": "filter_edges",
+        "line": "137",
+        "source": "778223f6b6bec67e071bbedec8f27e8d"
+      },
+      {
+        "defect_id": "CWD-1028",
+        "defect_name": "数组索引越界",
+        "file_path": "libavfilter/vf_framerate.c",
+        "function_name": "blend_frames16",
+        "line": "242",
+        "source": "c955705060ae31b4568dba5d4afdd61e"
+      },
+      {
+        "defect_id": "CWD-1028",
+        "defect_name": "数组索引越界",
+        "file_path": "libavfilter/vf_avgblur.c",
+        "function_name": "filter_vertically_8",
+        "line": "153",
+        "source": "9eb16e79505ad7a867f614d171d05779"
+      },
+      {
+        "defect_id": "CWD-1028",
+        "defect_name": "数组索引越界",
+        "file_path": "libavformat/thp.c",
+        "function_name": "thp_read_header",
+        "line": "100",
+        "source": "5ff1c0870d027b5573a90f723a6dbec8"
+      },
+      {
+        "defect_id": "CWD-1028",
+        "defect_name": "数组索引越界",
+        "file_path": "libavformat/mms.c",
+        "function_name": "ff_mms_asf_header_parser",
+        "line": "97",
+        "source": "b178f052cf6b4d4a05277bfd5dfd3ce0"
+      },
+      {
+        "defect_id": "CWD-1027",
+        "defect_name": "内存泄漏",
+        "file_path": "libavfilter/vf_detelecine.c",
+        "function_name": "filter_frame",
+        "line": "209",
+        "source": "b6ae461e6a55060cc0ecfb8f27b6bb9e"
+      },
+      {
+        "defect_id": "CWD-1027",
+        "defect_name": "内存泄漏",
+        "file_path": "libavfilter/vf_detelecine.c",
+        "function_name": "filter_frame",
+        "line": "219",
+        "source": "8d27244fe9282fc98a98213297f11b6c"
+      },
+      {
+        "defect_id": "CWD-1027",
+        "defect_name": "内存泄漏",
+        "file_path": "libavfilter/lavfutils.c",
+        "function_name": "ff_load_image",
+        "line": "50",
+        "source": "eae4059b31a7a2690a972d1b16d48056"
+      },
+      {
+        "defect_id": "CWD-1027",
+        "defect_name": "内存泄漏",
+        "file_path": "libavfilter/vf_signature.c",
+        "function_name": "binary_export",
+        "line": "511",
+        "source": "94a2dda68162a107740bacb1cf20875d"
+      },
+      {
+        "defect_id": "CWD-1027",
+        "defect_name": "内存泄漏",
+        "file_path": "libavfilter/vf_subtitles.c",
+        "function_name": "init_subtitles",
+        "line": "385",
+        "source": "ff2889bc3a2a10590befef6850e8fdec"
+      },
+      {
+        "defect_id": "CWD-1027",
+        "defect_name": "内存泄漏",
+        "file_path": "libavfilter/vf_subtitles.c",
+        "function_name": "init_subtitles",
+        "line": "391",
+        "source": "6d0a7f72eb7e5e79ce6cd094a8b25aa9"
+      },
+      {
+        "defect_id": "CWD-1027",
+        "defect_name": "内存泄漏",
+        "file_path": "libavformat/avc.c",
+        "function_name": "ff_isom_write_avcc",
+        "line": "142",
+        "source": "c27ba33aeb8e3b6d7ccf13a2533736b1"
+      },
+      {
+        "defect_id": "CWD-1027",
+        "defect_name": "内存泄漏",
+        "file_path": "libavformat/id3v2.c",
+        "function_name": "read_chapter",
+        "line": "692",
+        "source": "f6b0cdc4e3256317a734233f005fde43"
+      },
+      {
+        "defect_id": "CWD-1027",
+        "defect_name": "内存泄漏",
+        "file_path": "libavformat/libssh.c",
+        "function_name": "libssh_authentication",
+        "line": "92",
+        "source": "18e087db4c81475bacefba5e7603fcd3"
+      },
+      {
+        "defect_id": "CWD-1027",
+        "defect_name": "内存泄漏",
+        "file_path": "libavdevice/dshow_crossbar.c",
+        "function_name": "dshow_try_setup_crossbar_options",
+        "line": "207",
+        "source": "64276ec61ce1db870b90a7fd891c9faf"
+      },
+      {
+        "defect_id": "CWD-1027",
+        "defect_name": "内存泄漏",
+        "file_path": "libavformat/mov.c",
+        "function_name": "mov_read_ddts",
+        "line": "892",
+        "source": "2bed37ec3ec1175b3ce0b0fd10e1854f"
+      },
+      {
+        "defect_id": "CWD-1027",
+        "defect_name": "内存泄漏",
+        "file_path": "libavformat/mov.c",
+        "function_name": "mov_read_ddts",
+        "line": "899",
+        "source": "c72fd3be03eb195cd3bf0d39ca6fe9c3"
+      },
+      {
+        "defect_id": "CWD-1027",
+        "defect_name": "内存泄漏",
+        "file_path": "libavformat/mpc8.c",
+        "function_name": "mpc8_parse_seektable",
+        "line": "171",
+        "source": "ad5b192b1fa338ebbcd341de16c757e3"
+      },
+      {
+        "defect_id": "CWD-1027",
+        "defect_name": "内存泄漏",
+        "file_path": "libavformat/pcmdec.c",
+        "function_name": "pcm_read_header",
+        "line": "51",
+        "source": "e25333733aeb4e08703ce3c71aabb20a"
+      },
+      {
+        "defect_id": "CWD-1027",
+        "defect_name": "内存泄漏",
+        "file_path": "libavformat/webmdashenc.c",
+        "function_name": "parse_filename",
+        "line": "297",
+        "source": "b63ecf0cbbbf7d2feee325431ee2c207"
+      },
+      {
+        "defect_id": "CWD-1268",
+        "defect_name": "未正确验证循环条件",
+        "file_path": "libavformat/webmdashenc.c",
+        "function_name": "parse_adaptation_sets",
+        "line": "444",
+        "source": "d9782aef6200cb0743820639a6e278af"
+      },
+      {
+        "defect_id": "CWD-1016",
+        "defect_name": "内存操作函数的目的缓冲区访问长度设置不正确",
+        "file_path": "libavcodec/xpmdec.c",
+        "function_name": "color_string_to_rgba",
+        "line": "266",
+        "source": "0299029ad71efba05887431b82c245f3"
+      },
+      {
+        "defect_id": "CWD-1268",
+        "defect_name": "未正确验证循环条件",
+        "file_path": "libavformat/gxf.c",
+        "function_name": "gxf_read_index",
+        "line": "291",
+        "source": "c0792bf26edb608b2b729110335b926c"
+      },
+      {
+        "defect_id": "CWD-1268",
+        "defect_name": "未正确验证循环条件",
+        "file_path": "libavcodec/atrac3.c",
+        "function_name": "atrac3_decode_init",
+        "line": "967",
+        "source": "fcc386adb22aaf3fb01cbf6fd63246aa"
+      },
+      {
+        "defect_id": "CWD-1016",
+        "defect_name": "内存操作函数的目的缓冲区访问长度设置不正确",
+        "file_path": "libavcodec/tdsc.c",
+        "function_name": "tdsc_decode_tiles",
+        "line": "442",
+        "source": "1283456c462095a026be5d0de92b2e8d"
+      },
+      {
+        "defect_id": "CWD-1029",
+        "defect_name": "指针偏移量超出范围",
+        "file_path": "libavformat/httpauth.c",
+        "function_name": "choose_qop",
+        "line": "80",
+        "source": "cbdce088210d9d901d8e384fb4bfdb03"
+      },
+      {
+        "defect_id": "CWD-1030",
+        "defect_name": "访问未初始化的指针",
+        "file_path": "libavfilter/unsharp_opencl.c",
+        "function_name": "compute_mask",
+        "line": "83",
+        "source": "ef507eb5daf23aa5a45475e5ef9ccb8b"
+      },
+      {
+        "defect_id": "CWD-1030",
+        "defect_name": "访问未初始化的指针",
+        "file_path": "libavfilter/lavfutils.c",
+        "function_name": "ff_load_image",
+        "line": "101",
+        "source": "172b6ebb80386cf8fb11ebe75fc7b89f"
+      },
+      {
+        "defect_id": "CWD-1022",
+        "defect_name": "内存的申请和释放函数未配对",
+        "file_path": "libavdevice/gdigrab.c",
+        "function_name": "gdigrab_read_header",
+        "line": "421",
+        "source": "5804c520d5f20ca193dc4adc289f5898"
+      },
+      {
+        "defect_id": "CWD-1022",
+        "defect_name": "内存的申请和释放函数未配对",
+        "file_path": "libavdevice/gdigrab.c",
+        "function_name": "gdigrab_read_close",
+        "line": "614",
+        "source": "2f7a99b4b68839f4cc8038c14a658326"
+      },
+      {
+        "defect_id": "CWD-1009",
+        "defect_name": "未受认可的内存安全函数",
+        "file_path": "libavdevice/decklink_dec.cpp",
+        "function_name": "ff_decklink_read_header",
+        "line": "525",
+        "source": "aca476deb0a77cedcbe34996b5b6477f"
+      },
+      {
+        "defect_id": "CWD-1030",
+        "defect_name": "访问未初始化的指针",
+        "file_path": "libavfilter/f_zmq.c",
+        "function_name": "filter_frame",
+        "line": "196",
+        "source": "64f7cede3f78692bc9809559bd5fbfca"
+      },
+      {
+        "defect_id": "CWD-1023",
+        "defect_name": "释放未在缓冲区起始处的指针",
+        "file_path": "libavfilter/vf_curves.c",
+        "function_name": "parse_psfile",
+        "line": "398",
+        "source": "aa119a7809527c524c422bfc132932c2"
+      },
+      {
+        "defect_id": "CWD-1023",
+        "defect_name": "释放未在缓冲区起始处的指针",
+        "file_path": "libavfilter/vf_selectivecolor.c",
+        "function_name": "parse_psfile",
+        "line": "234",
+        "source": "93d4bcf8f60781c9e667d1aecf78b229"
+      }
+    ]
+  },
+  "source_tool": "codeinsight"
+}
