@@ -1,0 +1,56 @@
+=================================================================
+==23836==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x602000009888 at pc 0x5601fb637bc6 bp 0x7ffe05cf71e0 sp 0x7ffe05cf71d8
+READ of size 8 at 0x602000009888 thread T0
+    #0 0x5601fb637bc5 in encoder_construct_pkey crypto/encode_decode/encoder_pkey.c:184
+    #1 0x5601fb62bc78 in encoder_process crypto/encode_decode/encoder_lib.c:594
+    #2 0x5601fb627718 in OSSL_ENCODER_to_bio crypto/encode_decode/encoder_lib.c:90
+    #3 0x5601fb608fca in main /work/database/openssl/fuzzer_build/openssl_fuzzer_r1_240/openssl_fuzzer_r1_240.c:201
+    #4 0x7f742b9a0249  (/lib/x86_64-linux-gnu/libc.so.6+0x27249)
+    #5 0x7f742b9a0304 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x27304)
+    #6 0x5601fb607e30 in _start (/work/database/openssl/fuzzer_build/openssl_fuzzer_r1_240/openssl_fuzzer_r1_240+0x133ae30)
+
+0x602000009888 is located 8 bytes to the left of 16-byte region [0x602000009890,0x6020000098a0)
+allocated by thread T0 here:
+    #0 0x7f742c2459cf in __interceptor_malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0x5601fb6d11b3 in CRYPTO_malloc crypto/mem.c:212
+    #2 0x5601fb6d1259 in CRYPTO_zalloc crypto/mem.c:224
+    #3 0x5601fb61d54b in mem_init crypto/bio/bss_mem.c:111
+    #4 0x5601fb61dd2e in mem_new crypto/bio/bss_mem.c:134
+    #5 0x5601fb60a83f in BIO_new_ex crypto/bio/bio_lib.c:98
+    #6 0x5601fb60ab7a in BIO_new crypto/bio/bio_lib.c:116
+    #7 0x5601fb608f7c in main /work/database/openssl/fuzzer_build/openssl_fuzzer_r1_240/openssl_fuzzer_r1_240.c:199
+    #8 0x7f742b9a0249  (/lib/x86_64-linux-gnu/libc.so.6+0x27249)
+
+SUMMARY: AddressSanitizer: heap-buffer-overflow crypto/encode_decode/encoder_pkey.c:184 in encoder_construct_pkey
+Shadow bytes around the buggy address:
+  0x0c047fff92c0: fa fa fd fa fa fa 04 fa fa fa fd fa fa fa 00 fa
+  0x0c047fff92d0: fa fa fd fa fa fa 00 fa fa fa fd fa fa fa 03 fa
+  0x0c047fff92e0: fa fa fd fa fa fa 03 fa fa fa fd fa fa fa 04 fa
+  0x0c047fff92f0: fa fa fd fa fa fa 04 fa fa fa fd fa fa fa 03 fa
+  0x0c047fff9300: fa fa fd fa fa fa 03 fa fa fa 03 fa fa fa 04 fa
+=>0x0c047fff9310: fa[fa]00 00 fa fa fa fa fa fa fa fa fa fa fa fa
+  0x0c047fff9320: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x0c047fff9330: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x0c047fff9340: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x0c047fff9350: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x0c047fff9360: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==23836==ABORTING

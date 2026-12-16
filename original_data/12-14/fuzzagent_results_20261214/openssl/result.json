@@ -1,0 +1,56 @@
+{
+  "external_id": "external/openssl/3206bb",
+  "token_usage": {
+    "input": {
+      "total": null,
+      "uncached": null,
+      "cache_read": null,
+      "cache_write": null
+    },
+    "output": {
+      "total": null,
+      "non_reasoning": null,
+      "reasoning": null
+    },
+    "total": null
+  },
+  "elapsed_seconds": null,
+  "answer": {
+    "total": 4,
+    "defect_list": [
+      {
+        "defect_id": "CWD-1009",
+        "defect_name": "未受认可的内存安全函数",
+        "file_path": "crypto/encode_decode/encoder_pkey.c",
+        "function_name": "encoder_construct_pkey",
+        "line": "184",
+        "source": "work/database/openssl/crashes/smoke_crash_r1_240.log"
+      },
+      {
+        "defect_id": "CWD-1028",
+        "defect_name": "数组索引越界",
+        "file_path": "crypto/engine/tb_dh.c",
+        "function_name": "ENGINE_set_default_DH",
+        "line": "47",
+        "source": "work/database/openssl/crashes/smoke_crash_r1_255.log"
+      },
+      {
+        "defect_id": "CWD-1009",
+        "defect_name": "未受认可的内存安全函数",
+        "file_path": "crypto/x509/x_pubkey.c",
+        "function_name": "i2d_PUBKEY",
+        "line": "564",
+        "source": "work/database/openssl/crashes/openssl_fuzzer_r2_438/asan.log"
+      },
+      {
+        "defect_id": "CWD-1026",
+        "defect_name": "访问已释放内存",
+        "file_path": "include/internal/refcount.h",
+        "function_name": "CRYPTO_DOWN_REF",
+        "line": "64",
+        "source": "work/database/openssl/crashes/smoke_crash_r1_253.log"
+      }
+    ]
+  },
+  "source_tool": "fuzz-agent"
+}

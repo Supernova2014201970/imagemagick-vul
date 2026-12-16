@@ -1,0 +1,63 @@
+=================================================================
+==23932==ERROR: AddressSanitizer: heap-use-after-free on address 0x6110000005dc at pc 0x564466f50222 bp 0x7ffff12c8910 sp 0x7ffff12c8908
+WRITE of size 4 at 0x6110000005dc thread T0
+    #0 0x564466f50221 in CRYPTO_DOWN_REF include/internal/refcount.h:64
+    #1 0x564466f515b9 in engine_free_util crypto/engine/eng_lib.c:83
+    #2 0x564466f51976 in ENGINE_free crypto/engine/eng_lib.c:106
+    #3 0x564466f4e0f3 in main /work/database/openssl/fuzzer_build/openssl_fuzzer_r1_253/openssl_fuzzer_r1_253.c:211
+    #4 0x7f0cd1ae8249  (/lib/x86_64-linux-gnu/libc.so.6+0x27249)
+    #5 0x7f0cd1ae8304 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x27304)
+    #6 0x564466f4ce30 in _start (/work/database/openssl/fuzzer_build/openssl_fuzzer_r1_253/openssl_fuzzer_r1_253+0x133be30)
+
+0x6110000005dc is located 156 bytes inside of 224-byte region [0x611000000540,0x611000000620)
+freed by thread T0 here:
+    #0 0x7f0cd238c6a8 in __interceptor_free ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:52
+    #1 0x564466fda2b9 in CRYPTO_free crypto/mem.c:329
+    #2 0x564466f518d0 in engine_free_util crypto/engine/eng_lib.c:100
+    #3 0x564466f4fbc2 in engine_unlocked_finish crypto/engine/eng_init.c:78
+    #4 0x564466f4ff9e in ENGINE_finish crypto/engine/eng_init.c:114
+    #5 0x564466f4e0d2 in main /work/database/openssl/fuzzer_build/openssl_fuzzer_r1_253/openssl_fuzzer_r1_253.c:210
+    #6 0x7f0cd1ae8249  (/lib/x86_64-linux-gnu/libc.so.6+0x27249)
+
+previously allocated by thread T0 here:
+    #0 0x7f0cd238d9cf in __interceptor_malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0x564466fd98ff in CRYPTO_malloc crypto/mem.c:212
+    #2 0x564466fd99a5 in CRYPTO_zalloc crypto/mem.c:224
+    #3 0x564466f5086e in ENGINE_new crypto/engine/eng_lib.c:36
+    #4 0x564466f589d6 in ENGINE_by_id crypto/engine/eng_list.c:436
+    #5 0x564466f4d7eb in main /work/database/openssl/fuzzer_build/openssl_fuzzer_r1_253/openssl_fuzzer_r1_253.c:151
+    #6 0x7f0cd1ae8249  (/lib/x86_64-linux-gnu/libc.so.6+0x27249)
+
+SUMMARY: AddressSanitizer: heap-use-after-free include/internal/refcount.h:64 in CRYPTO_DOWN_REF
+Shadow bytes around the buggy address:
+  0x0c227fff8060: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x0c227fff8070: 00 00 00 00 fa fa fa fa fa fa fa fa fa fa fa fa
+  0x0c227fff8080: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x0c227fff8090: 00 00 00 00 00 00 00 00 00 00 00 00 fa fa fa fa
+  0x0c227fff80a0: fa fa fa fa fa fa fa fa fd fd fd fd fd fd fd fd
+=>0x0c227fff80b0: fd fd fd fd fd fd fd fd fd fd fd[fd]fd fd fd fd
+  0x0c227fff80c0: fd fd fd fd fa fa fa fa fa fa fa fa fa fa fa fa
+  0x0c227fff80d0: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x0c227fff80e0: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x0c227fff80f0: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x0c227fff8100: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==23932==ABORTING

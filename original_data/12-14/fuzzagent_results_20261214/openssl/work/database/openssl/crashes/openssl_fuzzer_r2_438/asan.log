@@ -1,0 +1,78 @@
+=================================================================
+==800941==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x60300001b038 at pc 0x5614b643efac bp 0x7ffd0b481400 sp 0x7ffd0b4813f8
+READ of size 8 at 0x60300001b038 thread T0
+    #0 0x5614b643efab in i2d_PUBKEY crypto/x509/x_pubkey.c:564
+    #1 0x5614b5f1d37c in ct_v1_log_id_from_pkey crypto/ct/ct_log.c:78
+    #2 0x5614b5f1f19a in CTLOG_new_ex crypto/ct/ct_log.c:276
+    #3 0x5614b5f1f2cb in CTLOG_new crypto/ct/ct_log.c:288
+    #4 0x5614b599b6c7 in main /work/database/openssl/fuzzer_build/openssl_fuzzer_r2_438/openssl_fuzzer_r2_438.c:315
+    #5 0x7fe4b4f05249  (/lib/x86_64-linux-gnu/libc.so.6+0x27249)
+    #6 0x7fe4b4f05304 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x27304)
+    #7 0x5614b5999e70 in _start (/work/database/openssl/compile_pass/openssl_fuzzer_r2_438/openssl_fuzzer_r2_438+0x1987e70)
+
+0x60300001b038 is located 8 bytes to the left of 32-byte region [0x60300001b040,0x60300001b060)
+allocated by thread T0 here:
+    #0 0x7fe4b588a9cf in __interceptor_malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0x5614b61ea312 in CRYPTO_malloc crypto/mem.c:212
+    #2 0x5614b61ea3b8 in CRYPTO_zalloc crypto/mem.c:224
+    #3 0x5614b61ca188 in CRYPTO_calloc crypto/array_alloc.c:35
+    #4 0x5614b631f4b0 in sk_reserve crypto/stack/stack.c:177
+    #5 0x5614b6320196 in OPENSSL_sk_insert crypto/stack/stack.c:256
+    #6 0x5614b63233e7 in OPENSSL_sk_push crypto/stack/stack.c:400
+    #7 0x5614b61d915b in numname_insert crypto/core_namemap.c:243
+    #8 0x5614b61d95b3 in namemap_add_name crypto/core_namemap.c:273
+    #9 0x5614b61d9c5e in ossl_namemap_add_name crypto/core_namemap.c:309
+    #10 0x5614b61da7ac in get_legacy_evp_names crypto/core_namemap.c:413
+    #11 0x5614b61daada in get_legacy_cipher_names crypto/core_namemap.c:431
+    #12 0x5614b624bd94 in do_all_fn crypto/objects/o_names.c:286
+    #13 0x5614b624bde9 in lh_OBJ_NAME_doall_OBJ_DOALL_thunk crypto/objects/o_names.c:289
+    #14 0x5614b61c5a87 in doall_util_fn crypto/lhash/lhash.c:208
+    #15 0x5614b61c5df7 in OPENSSL_LH_doall_arg_thunk crypto/lhash/lhash.c:239
+    #16 0x5614b624be31 in lh_OBJ_NAME_doall_OBJ_DOALL crypto/objects/o_names.c:289
+    #17 0x5614b624bfa4 in OBJ_NAME_do_all crypto/objects/o_names.c:300
+    #18 0x5614b61db365 in ossl_namemap_stored crypto/core_namemap.c:516
+    #19 0x5614b61013a6 in inner_evp_generic_fetch crypto/evp/evp_fetch.c:261
+    #20 0x5614b6103d5b in evp_generic_do_all crypto/evp/evp_fetch.c:642
+    #21 0x5614b613f981 in EVP_KEYMGMT_do_all_provided crypto/evp/keymgmt_meth.c:353
+    #22 0x5614b6090dc6 in ossl_decoder_ctx_setup_for_pkey crypto/encode_decode/decoder_pkey.c:511
+    #23 0x5614b6094d01 in OSSL_DECODER_CTX_new_for_pkey crypto/encode_decode/decoder_pkey.c:878
+    #24 0x5614b643b914 in x509_pubkey_ex_d2i_ex crypto/x509/x_pubkey.c:208
+    #25 0x5614b5e7458f in asn1_item_embed_d2i crypto/asn1/tasn_dec.c:262
+    #26 0x5614b5e7316a in asn1_item_ex_d2i_intern crypto/asn1/tasn_dec.c:118
+    #27 0x5614b5e733ee in ASN1_item_d2i_ex crypto/asn1/tasn_dec.c:144
+    #28 0x5614b5e73566 in ASN1_item_d2i crypto/asn1/tasn_dec.c:154
+    #29 0x5614b643bd6c in d2i_X509_PUBKEY crypto/x509/x_pubkey.c:265
+
+SUMMARY: AddressSanitizer: heap-buffer-overflow crypto/x509/x_pubkey.c:564 in i2d_PUBKEY
+Shadow bytes around the buggy address:
+  0x0c067fffb5b0: 00 fa fa fa 00 00 00 fa fa fa 00 00 00 fa fa fa
+  0x0c067fffb5c0: 00 00 00 fa fa fa 00 00 00 fa fa fa fd fd fd fd
+  0x0c067fffb5d0: fa fa fd fd fd fa fa fa fd fd fd fa fa fa fd fd
+  0x0c067fffb5e0: fd fa fa fa 00 00 07 fa fa fa 00 00 07 fa fa fa
+  0x0c067fffb5f0: 00 00 07 fa fa fa 00 00 04 fa fa fa 00 00 00 fa
+=>0x0c067fffb600: fa fa 00 00 00 fa fa[fa]00 00 00 00 fa fa fd fd
+  0x0c067fffb610: fd fd fa fa 00 00 06 fa fa fa 00 00 00 00 fa fa
+  0x0c067fffb620: 00 00 00 fa fa fa 00 00 00 00 fa fa 00 00 07 fa
+  0x0c067fffb630: fa fa 00 00 00 00 fa fa 00 00 06 fa fa fa 00 00
+  0x0c067fffb640: 00 00 fa fa 00 00 05 fa fa fa 00 00 00 00 fa fa
+  0x0c067fffb650: 00 00 00 00 fa fa 00 00 07 fa fa fa 00 00 00 00
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==800941==ABORTING
